@@ -29,7 +29,7 @@ In the stance phase, our goal is to determine the positions of the knee, hip, ce
 
 In the swing phase, the procedure is the same, but we use the reference axis at the hip. To calculate the centers of gravity of the segments, we employ displacement vectors with the proximal length of the segments.
 
-
+Once the positions of interest are found, angular accelerations are calculated. 
 
 
 
