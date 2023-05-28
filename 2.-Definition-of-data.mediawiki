@@ -1,4 +1,4 @@
-The first step of the coding is to define the different variables. This values ate obtained thanks to the help of an antropometric table. We first define the longituds of the foot, calf and tight. It should be noted that throughout the entire project, the same nomenclature has been used to differentiate the segments: the last letter of the variable corresponds to the initial letter of each segment.
+The first step of the coding is to define the different variables. This values are obtained thanks to the help of an antropometric table. We first define the longituds of the foot, calf and tight. It should be noted that throughout the entire project, the same nomenclature has been used to differentiate the segments: the last letter of the variable corresponds to the initial letter of each segment.
 
  long_f = 0.2812;
  long_c = 0.4551;
