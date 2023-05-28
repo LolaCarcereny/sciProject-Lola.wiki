@@ -1,0 +1,35 @@
+The first step of the coding is to define the different variables. This values ate obtained thanks to the help of an antropometric table. We first define the longituds of the foot, calf and tight (the last letter of the variable corresponds to the segment in question). 
+
+ long_f = 0.2812;
+ long_c = 0.4551;
+ long_t = 0.4533;
+
+Later, the distal distances from the center of gravity of the same segments. This wil be used in the stance phase.
+
+ cmd_f = -0.1406;
+ cmd_c = 0.2580;
+ cmd_t = 0.2570;
+
+Later, we define the proximal distal distances from the center of gravity of the same segments again but for the swing phase.
+
+ cmp_f = -0.1406;
+ cmp_c = -0.1971;
+ cmp_t = -0.1963;
+
+We also define all angles for both phases.
+
+ % Stance phase
+ ang_a1 = (pi/2) - 0.001; 
+ ang_k1 = 0.072;
+ ang_h1 = (pi/2) - 0.378; 
+
+ % Swing phase
+ ang_h2 = (pi/2) - 0.218;
+ ang_k2 = 0.709;
+ ang_a2 = -((pi/2) + 0.222);
+
+Finally, the vectors corresponding to each segment are also defined. This are common for stance and swing phases.
+
+ vect_pos = [0;0;0;1];
+ vect_calf = [long_c;0;0;1];
+ vect_tight = [long_t;0;0;1];
