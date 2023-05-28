@@ -29,7 +29,24 @@ In the stance phase, our goal is to determine the positions of the knee, hip, ce
 
 In the swing phase, the procedure is the same, but we use the reference axis at the hip. To calculate the centers of gravity of the segments, we employ displacement vectors with the proximal length of the segments.
 
-Once the positions of interest are found, angular accelerations are calculated. 
+Once the positions of interest are found, angular accelerations are calculated with values obtained with the sofware. Thus, first we define them in the stance phase.
+ 
+ % Angular velocities
+ w_a = [0;0;0.2066];
+ w_k = [0;0;-0.7218];
+ w_h = [0;0;-1.4954];
+
+ % Angular accelerations
+ alpha_a = [0;0;-10.871];
+ alpha_k = [0;0;2.298];
+
+Then, we apply Coriolis Theroem as follows where the initial condition A_a is 0. Again, the swing phase has the exact same procedure but with its specific values and equations as seen in the following picture. In these equations, the function cross is employed to return the crossed value of two elements.
+
+![image](https://github.com/LolaCarcereny/sciProject-Lola/assets/132360196/67433ff4-a735-4ec1-b609-8826521a3357)
 
 
+ A_f = 0
+ A_c = A_a + cross(w_a, cross(w_a, PCGc)) + cross(alpha_a, PCGc)
+ A_k = A_a + cross(w_a, cross(w_a, Pk)) + cross(alpha_a, Pk)
+ A_t = A_k + cross((w_k + w_a),cross((w_k + w_a), (PCGt-Pk)) + cross((alpha_k + alpha_a), (PCGt-Pk))) 
 
