@@ -2,7 +2,7 @@ In order to calculate the linear accelerations of the segments in both phases of
 
 The coordinate center (0,0,0) will vary in each phase. In the stance phase, the axis will be located at the ankle, while in the swing phase, the coordinate center will be at the hip.
 
-To find the x and y coordinates of the required positions, we follow the Denavit-Hartenberg convention. Firs+, we assign the Z-axis (in our case, positive) as the axis of rotation for the joint. As a result, we write the different rotation matrices, roto-translation matrices, and displacement vectors along the Z-axis. These matrices are find in the image below.
+To find the x and y coordinates of the required positions, we follow the Denavit-Hartenberg convention. First, we assign the Z-axis (in our case, positive) as the axis of rotation for the joint. As a result, we write the different rotation matrices, roto-translation matrices, and displacement vectors along the Z-axis. These matrices are find in the image below.
 
 ![image](https://github.com/LolaCarcereny/sciProject-Lola/assets/132360196/21b00141-ca0c-49cf-a988-7af4c83d56a4)
 
