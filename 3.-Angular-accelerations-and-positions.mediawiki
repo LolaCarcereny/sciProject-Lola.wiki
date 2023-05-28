@@ -29,7 +29,7 @@ In the stance phase, our goal is to determine the positions of the knee, hip, ce
  # Position hip
  Ph = np.dot(np.dot(Ra, RTk), vect_tight)
 
- # Position tight
+ # Position thigh
  v_cmdt = np.array([cmd_t, 0, 0, 1])
  PCGt = np.dot(Ra, np.dot(RTk, v_cmdt))
 
