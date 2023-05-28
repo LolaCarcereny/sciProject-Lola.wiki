@@ -19,17 +19,17 @@ Later, we define the proximal distal distances from the center of gravity of the
 We also define all angles for both phases.
 
  % Stance phase
- ang_a1 = (pi/2) - 0.001; 
+ ang_a1 = (np.pi/2) - 0.001; 
  ang_k1 = 0.072;
- ang_h1 = (pi/2) - 0.378; 
+ ang_h1 = (np.pi/2) - 0.378; 
 
  % Swing phase
- ang_h2 = (pi/2) - 0.218;
+ ang_h2 = (np.pi/2) - 0.218;
  ang_k2 = 0.709;
- ang_a2 = -((pi/2) + 0.222);
+ ang_a2 = -((np.pi/2) + 0.222);
 
 Finally, the vectors corresponding to each segment are also defined. This are common for stance and swing phases.
 
- vect_pos = [0;0;0;1];
- vect_calf = [long_c;0;0;1];
- vect_tight = [long_t;0;0;1];
+ vect_pos = np.array([0, 0, 0, 1])
+ vect_calf = np.array([long_c, 0, 0, 1])
+ vect_tight = np.array([long_t, 0, 0, 1])
