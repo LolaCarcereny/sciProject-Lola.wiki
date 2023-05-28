@@ -2,15 +2,15 @@ To calculate the power the following equations are employed. This will be expres
 
 ![image](https://github.com/LolaCarcereny/sciProject-Lola/assets/132360196/23029775-0488-4503-883f-2f743ddc9287)
 
- % Ankle joint
+ # ANKLE JOINT
  Pw_a = M_a * w_a;
- Pw_a = Pw_a(3)
+ Pw_a = Pw_a[2]
 
- % Knee joint
+ # KNEE JOINT
  Pw_k = M_k * w_k;
- Pw_k = Pw_k(3)
+ Pw_k = Pw_k[2]
 
- % Hip joint
+ # HIP JOINT
  Pw_h = M_h * w_h;
- Pw_h = Pw_h(3)
+ Pw_h = Pw_h[2]  
 
