@@ -18,12 +18,12 @@ Later, we define the proximal distal distances from the center of gravity of the
 
 We also define all angles for both phases.
 
- % Stance phase
+ # Stance phase
  ang_a1 = (np.pi/2) - 0.001; 
  ang_k1 = 0.072;
  ang_h1 = (np.pi/2) - 0.378; 
 
- % Swing phase
+ # Swing phase
  ang_h2 = (np.pi/2) - 0.218;
  ang_k2 = 0.709;
  ang_a2 = -((np.pi/2) + 0.222);
