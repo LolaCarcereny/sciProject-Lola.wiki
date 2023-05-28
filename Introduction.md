@@ -1,5 +1,3 @@
-# Introduction
-
 In order to carry out the study of the subject's movement and obtain the necessary data, we went to the BTS GAITLAB. This laboratory contains  8 intelligent infrared cameras located around the room, which allow for motion reconstruction to later perform kinematic analysis. There is also an additional video camera and two platforms that make up a digital force plate in the center of the laboratory. This plate provides information about the reaction forces exerted by the ground on the subject's foot during walking, allowing us to perform kinetic analysis. 
 
 First of all, before analyzing the movement, it is necessary to perform calibration using rods with infrared markers. Three of these rods are placed in one corner of the force plate to establish the three coordinate axes, and a fourth rod is used to capture the dimensions of the laboratory while recording the subject walking in a straight line while moving the rod. 
