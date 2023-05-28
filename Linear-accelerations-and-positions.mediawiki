@@ -1,0 +1,35 @@
+In order to calculate the linear accelerations of the segments in both phases of the gait we use Coriolis Theorem. This theorem relates angular accelerations and the positions of segments and joints to obtain linear accelerations at a point on the leg. Therefore, before applying this theorem, it is necessary to determine the positions of the centers of gravity of the segments as well as the different joints in each phase.
+
+The coordinate center (0,0,0) will vary in each phase. In the stance phase, the axis will be located at the ankle, while in the swing phase, the coordinate center will be at the hip, as can be observed in the Free Body Diagrams.
+
+To find the x and y coordinates of the required positions, we follow the Denavit-Hartenberg convention. First and foremost, we assign the Z-axis (in our case, positive) as the axis of rotation for the joint. As a result, we write the different rotation matrices, roto-translation matrices, and displacement vectors along the Z-axis. These matrices are find in the image below.
+
+![image](https://github.com/LolaCarcereny/sciProject-Lola/assets/132360196/21b00141-ca0c-49cf-a988-7af4c83d56a4)
+
+In the stance phase, our goal is to determine the positions of the knee, hip, center of gravity of the calf, and center of gravity of the thigh. We start with the ankle, which is positioned at (0,0,0) and serves as the coordinate axis. First, we calculate the positions of the knee and calf by rotating the reference axis at the ankle and displacing it using a vector with the total length of the calf or the distal length of the calf, respectively. Next, we find the positions of the hip and tight by rotating them at the ankle, performing a roto-translation at the knee using the total length of the calf, and finally displacing them by the total or distal length of the thigh, respectively.
+
+ % Position ankle
+ Pa = [0;0;0;1]
+
+ % Position knee 
+ Ra = [cos(ang_a1),-sin(ang_a1),0,0;sin(ang_a1),cos(ang_a1),0,0;0,0,1,0;0,0,0,1]; % Rotation ankle
+ RTk = [cos(ang_k1),-sin(ang_k1),0,long_c;sin(ang_k1),cos(ang_k1),0,0;0,0,1,0;0,0,0,1]; % Rototranslation knee
+ Pk = Ra*vect_calf
+
+ % Position calf
+ v_cmdc = [cmd_c;0;0;1]
+ PCGc=Ra*v_cmdc
+
+ % Position hip
+ Ph = Ra*RTk*vect_tight
+
+ % Position tight
+ v_cmdt=[cmd_t;0;0;1]
+ PCGt=Ra*RTk*v_cmdt
+
+In the swing phase, the procedure is the same, but we use the reference axis at the hip. To calculate the centers of gravity of the segments, we employ displacement vectors with the proximal length of the segments.
+
+
+
+
+
