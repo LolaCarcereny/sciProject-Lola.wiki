@@ -10,7 +10,7 @@ Later, the distal distances from the center of gravity of the same segments. Thi
  cmd_c = 0.2580;
  cmd_t = 0.2570;
 
-Later, we define the proximal distal distances from the center of gravity of the same segments again but for the swing phase.
+Then, we define the proximal distances from the center of gravity of the same segments again but for the swing phase.
 
  cmp_f = -0.1406;
  cmp_c = -0.1971;
