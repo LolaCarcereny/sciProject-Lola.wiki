@@ -8,37 +8,43 @@ To find the x and y coordinates of the required positions, we follow the Denavit
 
 In the stance phase, our goal is to determine the positions of the knee, hip, center of gravity of the calf, and center of gravity of the thigh. We start with the ankle, which is positioned at (0,0,0) and serves as the coordinate axis. First, we calculate the positions of the knee and calf by rotating the reference axis at the ankle and displacing it using a vector with the total length of the calf or the distal length of the calf, respectively. Next, we find the positions of the hip and tight by rotating them at the ankle, performing a roto-translation at the knee using the total length of the calf, and finally displacing them by the total or distal length of the thigh, respectively.
 
- % Position ankle
- Pa = [0;0;0;1]
+ # Position ankle
+ Pa = np.array([0, 0, 0, 1])
 
- % Position knee 
- Ra = [cos(ang_a1),-sin(ang_a1),0,0;sin(ang_a1),cos(ang_a1),0,0;0,0,1,0;0,0,0,1]; % Rotation ankle
- RTk = [cos(ang_k1),-sin(ang_k1),0,long_c;sin(ang_k1),cos(ang_k1),0,0;0,0,1,0;0,0,0,1]; % Rototranslation knee
- Pk = Ra*vect_calf
+ # Position knee 
+ Ra = np.array([[np.cos(ang_a1), -np.sin(ang_a1), 0, 0],
+               [np.sin(ang_a1), np.cos(ang_a1), 0, 0],
+               [0, 0, 1, 0],
+               [0, 0, 0, 1]])  # Rotation ankle
+ RTk = np.array([[np.cos(ang_k1), -np.sin(ang_k1), 0, long_c],
+                [np.sin(ang_k1), np.cos(ang_k1), 0, 0],
+                [0, 0, 1, 0],
+                [0, 0, 0, 1]])  # Rototranslation knee
+ Pk = np.dot(Ra, vect_calf)
 
- % Position calf
- v_cmdc = [cmd_c;0;0;1]
- PCGc=Ra*v_cmdc
+ # Position calf
+ v_cmdc = np.array([cmd_c, 0, 0, 1])
+ PCGc = np.dot(Ra, v_cmdc)
 
- % Position hip
- Ph = Ra*RTk*vect_tight
+ # Position hip
+ Ph = np.dot(np.dot(Ra, RTk), vect_tight)
 
- % Position tight
- v_cmdt=[cmd_t;0;0;1]
- PCGt=Ra*RTk*v_cmdt
+ # Position tight
+ v_cmdt = np.array([cmd_t, 0, 0, 1])
+ PCGt = np.dot(Ra, np.dot(RTk, v_cmdt))
 
 In the swing phase, the procedure is the same, but we use the reference axis at the hip. To calculate the centers of gravity of the segments, we employ displacement vectors with the proximal length of the segments.
 
 Once the positions of interest are found, angular accelerations are calculated with values obtained with the sofware. Thus, first we define them in the stance phase.
  
- % Angular velocities
- w_a = [0;0;0.2066];
- w_k = [0;0;-0.7218];
- w_h = [0;0;-1.4954];
+ # Angular velocities 
+ w_a = np.array([0, 0, 0.2066])
+ w_k = np.array([0, 0, -0.7218])
+ w_h = np.array([0, 0, -1.4954])
 
- % Angular accelerations
- alpha_a = [0;0;-10.871];
- alpha_k = [0;0;2.298];
+ # Angular accelerations 
+ alpha_a = np.array([0, 0, -10.871])
+ alpha_k = np.array([0, 0, 2.298])
 
 Then, we apply Coriolis Theroem as follows where the initial condition A_a is 0. Again, the swing phase has the exact same procedure but with its specific values and equations as seen in the following picture. In these equations, the function cross is employed to return the crossed value of two elements.
 
@@ -46,7 +52,7 @@ Then, we apply Coriolis Theroem as follows where the initial condition A_a is 0.
 
 
  A_f = 0
- A_c = A_a + cross(w_a, cross(w_a, PCGc)) + cross(alpha_a, PCGc)
- A_k = A_a + cross(w_a, cross(w_a, Pk)) + cross(alpha_a, Pk)
- A_t = A_k + cross((w_k + w_a),cross((w_k + w_a), (PCGt-Pk)) + cross((alpha_k + alpha_a), (PCGt-Pk))) 
+ A_c = A_a + np.cross(w_a, np.cross(w_a, PCGc)) + np.cross(alpha_a, PCGc)
+ A_k = A_a + np.cross(w_a, np.cross(w_a, Pk)) + np.cross(alpha_a, Pk)
+ A_t = A_k + np.cross((w_k + w_a),np.cross((w_k + w_a), (PCGt-Pk)) + np.cross((alpha_k + alpha_a), (PCGt-Pk)))
 
